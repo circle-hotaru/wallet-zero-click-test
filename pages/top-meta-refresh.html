@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="refresh" content="3; url=metamask://dapp/https://app.uniswap.org" />
+    <title>Top-frame meta refresh</title>
+    <style>
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #1b1f24;
+  background: #f6f7f9;
+}
+body {
+  margin: 0;
+  padding: 28px;
+}
+main {
+  max-width: 920px;
+  margin: 0 auto;
+}
+h1 {
+  font-size: 28px;
+  margin: 0 0 8px;
+}
+h2 {
+  font-size: 18px;
+  margin: 28px 0 10px;
+}
+p {
+  line-height: 1.55;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+.card {
+  display: block;
+  padding: 16px;
+  border: 1px solid #d8dde5;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+}
+.card strong {
+  display: block;
+  margin-bottom: 6px;
+}
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #e9eef7;
+  color: #36506f;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+button, .button {
+  border: 0;
+  border-radius: 6px;
+  padding: 12px 14px;
+  background: #1455d9;
+  color: #fff;
+  font-size: 15px;
+  text-decoration: none;
+}
+button.secondary, .button.secondary {
+  background: #4d5967;
+}
+pre, code {
+  background: #eef1f5;
+  border-radius: 6px;
+}
+pre {
+  padding: 12px;
+  overflow: auto;
+}
+.log {
+  min-height: 72px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #d8dde5;
+  border-radius: 8px;
+  white-space: pre-wrap;
+}
+iframe.visible-frame {
+  width: 100%;
+  height: 180px;
+  border: 1px solid #c9d1dd;
+  border-radius: 8px;
+  background: #fff;
+}
+</style>
+  </head>
+  <body>
+    <main>
+      <a class="button secondary" href="../index.html">Back</a>
+      <h1>Top-frame meta refresh</h1>
+      <span class="badge">isTopFrame=true, hasGesture=false expected</span>
+      <p>This page uses <code>&lt;meta http-equiv=refresh&gt;</code> to navigate to the default MetaMask target after three seconds.</p>
+      <p>Target override is intentionally not supported here because meta refresh is static HTML.</p>
+    </main>
+  </body>
+</html>
