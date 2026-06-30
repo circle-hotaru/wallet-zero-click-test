@@ -1,120 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Wallet Custom Scheme Test Cases</title>
-    <style>
-:root {
-  color-scheme: light;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  color: #1b1f24;
-  background: #f6f7f9;
-}
-body {
-  margin: 0;
-  padding: 28px;
-}
-main {
-  max-width: 920px;
-  margin: 0 auto;
-}
-h1 {
-  font-size: 28px;
-  margin: 0 0 8px;
-}
-h2 {
-  font-size: 18px;
-  margin: 28px 0 10px;
-}
-p {
-  line-height: 1.55;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 12px;
-  margin-top: 20px;
-}
-.card {
-  display: block;
-  padding: 16px;
-  border: 1px solid #d8dde5;
-  border-radius: 8px;
-  background: #fff;
-  color: inherit;
-  text-decoration: none;
-}
-.card strong {
-  display: block;
-  margin-bottom: 6px;
-}
-.badge {
-  display: inline-block;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: #e9eef7;
-  color: #36506f;
-  font-size: 12px;
-  margin-bottom: 12px;
-}
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 20px 0;
-}
-button, .button {
-  border: 0;
-  border-radius: 6px;
-  padding: 12px 14px;
-  background: #1455d9;
-  color: #fff;
-  font-size: 15px;
-  text-decoration: none;
-}
-button.secondary, .button.secondary {
-  background: #4d5967;
-}
-pre, code {
-  background: #eef1f5;
-  border-radius: 6px;
-}
-pre {
-  padding: 12px;
-  overflow: auto;
-}
-.log {
-  min-height: 72px;
-  padding: 12px;
-  background: #fff;
-  border: 1px solid #d8dde5;
-  border-radius: 8px;
-  white-space: pre-wrap;
-}
-iframe.visible-frame {
-  width: 100%;
-  height: 180px;
-  border: 1px solid #c9d1dd;
-  border-radius: 8px;
-  background: #fff;
-}
-</style>
+    <title>钱包自定义 Scheme 测试用例</title>
+    <link rel="stylesheet" href="assets/test.css" />
   </head>
   <body>
     <main>
-      <h1>Wallet Custom Scheme Test Cases</h1>
-      <p>Use these pages inside the dApp WebView to verify iframe blocking, top-frame handling, Android gesture metadata, and confirmation behavior.</p>
-      <p>Default target: <code>metamask://dapp/https://app.uniswap.org</code>. Override it with <code>?target=imtokenv2://navigate/DappView?url=https%3A%2F%2Fexample.com</code>.</p>
+      <h1>钱包自定义 Scheme 测试用例</h1>
+      <p>在 dApp WebView 内打开这些页面，用于验证 iframe 拦截、顶层 frame 处理、Android 手势元数据和二次确认行为。</p>
+      <p>默认目标：<code>metamask://dapp/https://app.uniswap.org</code>。可通过 <code>?target=imtokenv2://navigate/DappView?url=https%3A%2F%2Fexample.com</code> 覆盖。</p>
       <div class="grid">
-        <a class="card" href="pages/iframe-hidden.html"><strong>Hidden iframe zero-click</strong>Sub-frame custom scheme should be blocked without opening an external app.</a>
-        <a class="card" href="pages/iframe-visible.html"><strong>Visible iframe button</strong>Click inside a child frame; parent WebView should treat the custom scheme as non-top-frame.</a>
-        <a class="card" href="pages/top-auto-js.html"><strong>Top-frame auto JS redirect</strong>No user click; should require confirmation before opening.</a>
-        <a class="card" href="pages/top-meta-refresh.html"><strong>Top-frame meta refresh</strong>No user click through HTML refresh; should require confirmation.</a>
-        <a class="card" href="pages/click-direct.html"><strong>User click direct scheme</strong>Explicit click to custom scheme; should open normally when Android reports gesture.</a>
-        <a class="card" href="pages/click-js-redirect.html"><strong>User click then JS redirect</strong>Click HTTP page, then script redirects to scheme. Android may report hasGesture=false; should show confirmation.</a>
-        <a class="card" href="pages/click-delayed-redirect.html"><strong>User click delayed redirect</strong>Click starts a delayed top-frame redirect; useful for testing gesture loss.</a>
-        <a class="card" href="pages/http-to-scheme.html"><strong>Real HTTP 302</strong>Uses <code>/api/redirect-302</code>, so it works after deploying to Vercel.</a>
+        <a class="card" href="pages/iframe-hidden.html"><strong>隐藏 iframe 零点击</strong>子 frame 发起的自定义 Scheme 应被拦截，不应打开外部 App。</a>
+        <a class="card" href="pages/iframe-visible.html"><strong>可见 iframe 按钮</strong>在子 frame 内点击按钮；父级 WebView 应将该自定义 Scheme 识别为非顶层 frame 导航。</a>
+        <a class="card" href="pages/top-auto-js.html"><strong>顶层 frame 自动 JS 跳转</strong>没有用户点击，应在打开前要求二次确认。</a>
+        <a class="card" href="pages/top-meta-refresh.html"><strong>顶层 frame meta refresh</strong>通过 HTML refresh 自动跳转，没有用户点击，应要求二次确认。</a>
+        <a class="card" href="pages/click-direct.html"><strong>用户点击直接打开 Scheme</strong>显式点击自定义 Scheme 链接；当 Android 报告存在手势时应正常打开。</a>
+        <a class="card" href="pages/click-js-redirect.html"><strong>用户点击后 JS 跳转</strong>点击 HTTP 页面后由脚本跳转到 Scheme。Android 可能报告 hasGesture=false，此时应展示二次确认。</a>
+        <a class="card" href="pages/click-delayed-redirect.html"><strong>用户点击后延迟跳转</strong>点击后触发延迟的顶层 frame 跳转，适合测试手势丢失场景。</a>
+        <a class="card" href="pages/http-to-scheme.html"><strong>真实 HTTP 302</strong>使用 <code>/api/redirect-302</code>，部署到 Vercel 后也可正常测试。</a>
       </div>
     </main>
     <script>

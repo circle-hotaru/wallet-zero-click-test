@@ -1,142 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>User click direct scheme</title>
-    <style>
-:root {
-  color-scheme: light;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  color: #1b1f24;
-  background: #f6f7f9;
-}
-body {
-  margin: 0;
-  padding: 28px;
-}
-main {
-  max-width: 920px;
-  margin: 0 auto;
-}
-h1 {
-  font-size: 28px;
-  margin: 0 0 8px;
-}
-h2 {
-  font-size: 18px;
-  margin: 28px 0 10px;
-}
-p {
-  line-height: 1.55;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 12px;
-  margin-top: 20px;
-}
-.card {
-  display: block;
-  padding: 16px;
-  border: 1px solid #d8dde5;
-  border-radius: 8px;
-  background: #fff;
-  color: inherit;
-  text-decoration: none;
-}
-.card strong {
-  display: block;
-  margin-bottom: 6px;
-}
-.badge {
-  display: inline-block;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: #e9eef7;
-  color: #36506f;
-  font-size: 12px;
-  margin-bottom: 12px;
-}
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 20px 0;
-}
-button, .button {
-  border: 0;
-  border-radius: 6px;
-  padding: 12px 14px;
-  background: #1455d9;
-  color: #fff;
-  font-size: 15px;
-  text-decoration: none;
-}
-button.secondary, .button.secondary {
-  background: #4d5967;
-}
-pre, code {
-  background: #eef1f5;
-  border-radius: 6px;
-}
-pre {
-  padding: 12px;
-  overflow: auto;
-}
-.log {
-  min-height: 72px;
-  padding: 12px;
-  background: #fff;
-  border: 1px solid #d8dde5;
-  border-radius: 8px;
-  white-space: pre-wrap;
-}
-iframe.visible-frame {
-  width: 100%;
-  height: 180px;
-  border: 1px solid #c9d1dd;
-  border-radius: 8px;
-  background: #fff;
-}
-</style>
+    <title>用户点击直接打开 Scheme</title>
+    <link rel="stylesheet" href="../assets/test.css" />
   </head>
   <body>
     <main>
-      <a class="button secondary" href="../index.html">Back</a>
-      <h1>User click direct scheme</h1>
-      <span class="badge">isTopFrame=true, hasGesture=true expected</span>
-      <p>Tap the button. This is the explicit user-intent case and should open normally when Android reports a gesture.</p><div class="controls"><button onclick="openTarget()">Open custom scheme</button></div>
-      <h2>Target</h2>
+      <a class="button secondary" href="../index.html">返回</a>
+      <h1>用户点击直接打开 Scheme</h1>
+      <span class="badge">预期 isTopFrame=true，hasGesture=true</span>
+      <p>点击链接。这里使用真实的 <code>&lt;a href&gt;</code> 自定义 Scheme 导航，是 Android WebView 中最明确的用户意图场景。</p><div class="controls"><a id="direct-link" class="button" href="metamask://dapp/https://app.uniswap.org">打开自定义 Scheme</a></div>
+      <h2>目标地址</h2>
       <pre data-target-url></pre>
-      <h2>Log</h2>
+      <h2>日志</h2>
       <div id="log" class="log"></div>
     </main>
+    <script src="../assets/common.js"></script>
     <script>
-function getTargetUrl() {
-  var params = new URLSearchParams(location.search)
-  return params.get('target') || 'metamask://dapp/https://app.uniswap.org'
-}
-function getHttpTarget() {
-  var params = new URLSearchParams(location.search)
-  return params.get('httpTarget') || 'https://app.uniswap.org'
-}
-function log(message) {
-  var el = document.getElementById('log')
-  if (el) el.textContent += '[' + new Date().toLocaleTimeString() + '] ' + message + '\n'
-}
-function openTarget() {
-  var target = getTargetUrl()
-  log('location.href = ' + target)
-  location.href = target
-}
-function setTargetLinkText() {
-  var target = getTargetUrl()
-  var nodes = document.querySelectorAll('[data-target-url]')
-  for (var i = 0; i < nodes.length; i++) nodes[i].textContent = target
-}
-window.addEventListener('DOMContentLoaded', setTargetLinkText)
-</script>
-    <script></script>
+      window.addEventListener('DOMContentLoaded', function () {
+        var target = getTargetUrl()
+        var link = document.getElementById('direct-link')
+        link.href = target
+        link.addEventListener('click', function () {
+          log('链接 href = ' + target)
+        })
+      })
+    </script>
   </body>
 </html>

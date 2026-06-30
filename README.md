@@ -1,27 +1,27 @@
-# Wallet Zero-Click Test Pages
+# 钱包零点击测试页面
 
-Static test pages for custom scheme navigation behavior in a dApp WebView.
+用于在 dApp WebView 中测试自定义 Scheme 导航行为的静态页面。
 
-## Vercel deployment
+## Vercel 部署
 
-Deploy this directory as a Vercel project. The static pages are served directly, and `api/redirect-302.js` provides the real HTTP 302 scenario at:
+将该目录作为 Vercel 项目部署即可。静态页面会被直接托管，`api/redirect-302.js` 提供真实 HTTP 302 场景：
 
 ```text
 /api/redirect-302?target=metamask%3A%2F%2Fdapp%2Fhttps%3A%2F%2Fapp.uniswap.org
 ```
 
-No separate server process is needed on Vercel.
+在 Vercel 上不需要单独启动服务进程。
 
-## Local testing
+## 本地测试
 
 ```bash
 node server.mjs
 ```
 
-Then open:
+然后打开：
 
 ```text
 http://localhost:8787
 ```
 
-The local server also supports `/api/redirect-302` so the deployed and local URLs behave the same way.
+本地服务同样支持 `/api/redirect-302`，因此部署环境和本地环境的 URL 行为保持一致。
