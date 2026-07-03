@@ -20,6 +20,7 @@
         <a class="card" href="pages/click-js-redirect.html"><strong>用户点击后 JS 跳转</strong>点击 HTTP 页面后由脚本跳转到 Scheme。Android 可能报告 hasGesture=false，此时应展示二次确认。</a>
         <a class="card" href="pages/click-delayed-redirect.html"><strong>用户点击后延迟跳转</strong>点击后触发延迟的顶层 frame 跳转，适合测试手势丢失场景。</a>
         <a class="card" href="pages/http-to-scheme.html"><strong>真实 HTTP 302</strong>使用 <code>/api/redirect-302</code>，部署到 Vercel 后也可正常测试。</a>
+        <a class="card" href="pages/dangerous-schemes.html"><strong>危险 Scheme 拦截</strong>验证 <code>javascript:</code>、<code>data:</code>、<code>file://</code>、<code>about:</code>、<code>blob:</code> 等 URL 不会被加载或执行。</a>
       </div>
     </main>
     <script>

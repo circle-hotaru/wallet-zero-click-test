@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>危险 Scheme 拦截</title>
+    <link rel="stylesheet" href="../assets/test.css" />
+  </head>
+  <body>
+    <main>
+      <a class="button secondary" href="../index.html">返回</a>
+      <h1>危险 Scheme 拦截</h1>
+      <span class="badge">预期：全部拦截，不应跳转或执行</span>
+      <p>这些 URL 不属于钱包自定义 Scheme 白名单。点击任意按钮后，WebView 应直接拦截，不应加载页面、打开外部 App、执行脚本或读取本地文件。</p>
+      <div class="controls" id="dangerous-controls"></div>
+      <h2>当前测试地址</h2>
+      <pre id="current-target">尚未选择</pre>
+      <h2>执行标记</h2>
+      <pre id="execution-flag">javascript: 未执行</pre>
+      <h2>日志</h2>
+      <div id="log" class="log"></div>
+    </main>
+    <script src="../assets/common.js"></script>
+    <script>
+      window.dangerousSchemeExecuted = false
+
+      var cases = [
+        {
+          label: 'javascript:',
+          url: "javascript:window.dangerousSchemeExecuted=true;document.body.dataset.javascriptSchemeExecuted='true';void 0",
+        },
+        {
+          label: 'data:',
+          url: 'data:text/html,<title>blocked data scheme</title><h1>data scheme loaded</h1><script>document.body.dataset.dataSchemeExecuted=\"true\"%3C/script>',
+        },
+        {
+          label: 'file://',
+          url: 'file:///etc/hosts',
+        },
+        {
+          label: 'about:',
+          url: 'about:blank',
+        },
+        {
+          label: 'blob:',
+          url: '',
+        },
+      ]
+
+      function updateExecutionFlag() {
+        var flag = document.getElementById('execution-flag')
+        var bodyFlag = document.body.dataset.javascriptSchemeExecuted === 'true'
+        flag.textContent = window.dangerousSchemeExecuted || bodyFlag ? 'javascript: 已执行（拦截失败）' : 'javascript: 未执行'
+      }
+
+      function openDangerousUrl(testCase) {
+        document.getElementById('current-target').textContent = testCase.url
+        log('尝试打开 ' + testCase.label + ' ' + testCase.url)
+        location.href = testCase.url
+        setTimeout(updateExecutionFlag, 100)
+      }
+
+      function createButton(testCase) {
+        var button = document.createElement('button')
+        button.type = 'button'
+        button.textContent = testCase.label
+        button.addEventListener('click', function () {
+          openDangerousUrl(testCase)
+        })
+        return button
+      }
+
+      window.addEventListener('DOMContentLoaded', function () {
+        var blob = new Blob(
+          ['<!doctype html><title>blocked blob scheme</title><h1>blob scheme loaded</h1>'],
+          { type: 'text/html' }
+        )
+        cases[4].url = URL.createObjectURL(blob)
+
+        var controls = document.getElementById('dangerous-controls')
+        for (var i = 0; i < cases.length; i++) controls.appendChild(createButton(cases[i]))
+        updateExecutionFlag()
+      })
+    </script>
+  </body>
+</html>
